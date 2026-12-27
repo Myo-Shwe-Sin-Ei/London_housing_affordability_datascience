@@ -81,8 +81,6 @@ functions:
 A borough lookup table (built from the affordability dataset) was used as the
 reference key for merging across datasets with varied code systems.
 
-![Trends](figures/fig1_trends.png)
-
 --------------------------------------------------------------------------------
 5. FEATURE ENGINEERING
 --------------------------------------------------------------------------------
@@ -104,6 +102,7 @@ reference key for merging across datasets with varied code systems.
 - Lagged affordability variables (1-3 years) for predictive modelling, built to
   prevent data leakage.
 
+![Trends](figures/fig1_trends.png)
 
 --------------------------------------------------------------------------------
 6. METHODS
@@ -122,6 +121,7 @@ Q3  Composite gentrification index vs affordability; 70/30 train-test split
 --------------------------------------------------------------------------------
 7. KEY RESULTS
 --------------------------------------------------------------------------------
+![Correlation Heatmap](figures/fig2_correlation.png)
 Correlations:
     - affordability_ratio vs house_price : r = 0.95
     - rent_gap_ratio vs house_price       : r = 0.92
@@ -129,17 +129,21 @@ Correlations:
     (Multicollinearity prompted using percent changes for the index.)
 
 Q1 - Social housing stock vs affordability:
+![Social Stock Affordability](figures/fig3_socialstock_affordability.png)
     - Negative relationship (r = -0.4275): boroughs with larger stock increases
       saw smaller affordability deterioration.
     - Most boroughs GAINED stock over 20 years (exception: Kensington & Chelsea),
       contradicting the "loss of social housing" narrative.
 
 Q2 - Borough clustering:
+![Clusters](figures/fig4_clusters.png)
     - Three distinct typologies confirmed by ANOVA (F = 37.3, p < 0.001).
     - Widening inequality: in 2004 clusters sat at ratios 8-10; by 2017-2022 the
       "Unaffordable" cluster diverged to 21-24 while others stayed at 11-14.
+![Cluster trajectories](figures/fig5_trajectories.png)
 
 Q3 - Gentrification index prediction:
+![Gentrification Inedx](figures/fig6_gentrification_index.png)
     - Index explained only 11.8% of affordability variation (R2 = 0.118), weaker
       than the simpler stock-change analysis (R2 = 0.183).
     - All three models performed similarly (R2 = 0.94), validating a linear
