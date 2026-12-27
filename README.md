@@ -81,7 +81,7 @@ functions:
 A borough lookup table (built from the affordability dataset) was used as the
 reference key for merging across datasets with varied code systems.
 
-
+figures/fig1_trends.png
 --------------------------------------------------------------------------------
 5. FEATURE ENGINEERING
 --------------------------------------------------------------------------------
@@ -103,8 +103,7 @@ reference key for merging across datasets with varied code systems.
 - Lagged affordability variables (1-3 years) for predictive modelling, built to
   prevent data leakage.
 
-(figures/fig1_trends.png)
-(figures/fig2_correlation.png)
+
 --------------------------------------------------------------------------------
 6. METHODS
 --------------------------------------------------------------------------------
@@ -118,8 +117,7 @@ Q3  Composite gentrification index vs affordability; 70/30 train-test split
     comparing Linear Regression, Random Forest, and Gradient Boosting; feature
     importance analysis.
 
-(figures/fig3_socialstockaffordability.png)
-(figures/fig4_clusters.png)
+
 --------------------------------------------------------------------------------
 7. KEY RESULTS
 --------------------------------------------------------------------------------
@@ -161,8 +159,7 @@ Q3 - Gentrification index prediction:
 - Affordability is highly persistent: lagged affordability drives prediction,
   implying limited scope for short-term policy intervention.
 
-(figures/fig5_trajectories.png)
-(figures/fig6_gentrification_index.png)
+
 --------------------------------------------------------------------------------
 9. LIMITATIONS & FURTHER WORK
 --------------------------------------------------------------------------------
