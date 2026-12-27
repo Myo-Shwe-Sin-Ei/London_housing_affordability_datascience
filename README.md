@@ -81,7 +81,8 @@ functions:
 A borough lookup table (built from the affordability dataset) was used as the
 reference key for merging across datasets with varied code systems.
 
-figures/fig1_trends.png
+(figures/fig1_trends.png)
+
 --------------------------------------------------------------------------------
 5. FEATURE ENGINEERING
 --------------------------------------------------------------------------------
