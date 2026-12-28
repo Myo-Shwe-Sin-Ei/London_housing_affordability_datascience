@@ -1,8 +1,8 @@
 Data Science Analysis of Housing Affordability Dynamics in London Boroughs
 ================================================================================
 
-1. OVERVIEW
---------------------------------------------------------------------------------
+## 1. OVERVIEW
+
 This project analyses housing affordability across London boroughs (2004-2024)
 using a merged government panel dataset. It examines how social housing
 provision, spatial market typologies, and gentrification pressure relate to
@@ -18,8 +18,8 @@ Research questions:
        which factors contribute most to predictive accuracy?
 
 --------------------------------------------------------------------------------
-2. DATASET
---------------------------------------------------------------------------------
+## 2. DATASET
+
 A panel dataset built from nine authoritative government datasets, merged on ONS
 borough codes (E09XXXXXX) and year.
 
@@ -55,8 +55,8 @@ Data sources (all London Datastore / ONS unless noted):
 
 
 --------------------------------------------------------------------------------
-3. DATA LIMITATIONS
---------------------------------------------------------------------------------
+## 3. DATA LIMITATIONS
+
 - 104 missing local authority rent observations from boroughs that transferred
   council housing to housing associations (creating discontinuities).
 - Affordability ratio imputed from residence-based earnings may not reflect
@@ -68,8 +68,8 @@ interpretation.
 
 
 --------------------------------------------------------------------------------
-4. DATA PREPARATION
---------------------------------------------------------------------------------
+## 4. DATA PREPARATION
+
 Nine datasets with different structures (financial years like "2004-2005",
 integer years, mixed column naming) were standardised with four helper
 functions:
@@ -82,8 +82,8 @@ A borough lookup table (built from the affordability dataset) was used as the
 reference key for merging across datasets with varied code systems.
 
 --------------------------------------------------------------------------------
-5. FEATURE ENGINEERING
---------------------------------------------------------------------------------
+## 5. FEATURE ENGINEERING
+
 - Year-over-year changes via grouped diff() and pct_change() (dynamics, not
   levels).
 - Per-capita normalisation: waiting_list_per_100, social_stock_per_100,
@@ -105,22 +105,24 @@ reference key for merging across datasets with varied code systems.
 ![Trends](figures/fig1_trends.png)
 
 --------------------------------------------------------------------------------
-6. METHODS
---------------------------------------------------------------------------------
+## 6. METHODS
+
 Q1  Pearson correlation + OLS regression with clustered standard errors
     (clustering by borough, since panel data has repeated observations and OLS
     assumes independence).
+    
 Q2  K-means clustering (k=3: affordable, mid-range, unaffordable). Z-score
     standardisation applied before clustering (Euclidean distance). ANOVA used
     to validate cluster separation.
+    
 Q3  Composite gentrification index vs affordability; 70/30 train-test split
     comparing Linear Regression, Random Forest, and Gradient Boosting; feature
     importance analysis.
 
 
 --------------------------------------------------------------------------------
-7. KEY RESULTS
---------------------------------------------------------------------------------
+## 7. KEY RESULTS
+
 ![Correlation Heatmap](figures/fig2_correlation.png)
 Correlations:
     - affordability_ratio vs house_price : r = 0.95
@@ -128,21 +130,21 @@ Correlations:
     - rent_gap_ratio vs affordability     : r = 0.85
     (Multicollinearity prompted using percent changes for the index.)
 
-Q1 - Social housing stock vs affordability:
+## Q1 - Social housing stock vs affordability:
 ![Social Stock Affordability](figures/fig3_socialstock_affordability.png)
     - Negative relationship (r = -0.4275): boroughs with larger stock increases
       saw smaller affordability deterioration.
     - Most boroughs GAINED stock over 20 years (exception: Kensington & Chelsea),
       contradicting the "loss of social housing" narrative.
 
-Q2 - Borough clustering:
+## Q2 - Borough clustering:
 ![Clusters](figures/fig4_clusters.png)
     - Three distinct typologies confirmed by ANOVA (F = 37.3, p < 0.001).
     - Widening inequality: in 2004 clusters sat at ratios 8-10; by 2017-2022 the
       "Unaffordable" cluster diverged to 21-24 while others stayed at 11-14.
 ![Cluster trajectories](figures/fig5_trajectories.png)
 
-Q3 - Gentrification index prediction:
+## Q3 - Gentrification index prediction:
 ![Gentrification Inedx](figures/fig6_gentrification_index.png)
     - Index explained only 11.8% of affordability variation (R2 = 0.118), weaker
       than the simpler stock-change analysis (R2 = 0.183).
@@ -153,8 +155,8 @@ Q3 - Gentrification index prediction:
 
 
 --------------------------------------------------------------------------------
-8. KEY FINDINGS
---------------------------------------------------------------------------------
+## 8. KEY FINDINGS
+
 - Boroughs building more social housing experienced modestly smaller
   affordability deterioration, though the effect is small.
 - Three distinct borough typologies show sharply diverging trajectories (the gap
@@ -166,8 +168,8 @@ Q3 - Gentrification index prediction:
 
 
 --------------------------------------------------------------------------------
-9. LIMITATIONS & FURTHER WORK
---------------------------------------------------------------------------------
+## 9. LIMITATIONS & FURTHER WORK
+
 Limitations:
     - Observational design prevents causal claims.
     - Treating boroughs as independent units ignores spatial dependencies.
@@ -183,8 +185,8 @@ Further work:
 
 
 --------------------------------------------------------------------------------
-10. SELECTED REFERENCES
---------------------------------------------------------------------------------
+## 10. SELECTED REFERENCES
+
 - Fingleton, B., Fuerst, F. and Szumilo, N. (2018). Housing affordability: Is new
   local supply the key? Environment and Planning A, 51(1), pp.25-50.
   doi:10.1177/0308518x18798372.
